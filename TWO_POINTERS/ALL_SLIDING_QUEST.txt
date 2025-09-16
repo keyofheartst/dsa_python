@@ -1,0 +1,162 @@
+###################################################################################
+                    TỔNG HỢP CÁC DẠNG BÀI PHỔ BIẾN
+
+Các Bài Tập Phổ Biến Về Cửa Sổ Trượt Biến Đổi Kích Thước
+Dưới đây là một số dạng bài tập kinh điển, được sắp xếp từ cơ bản đến nâng cao một chút, 
+cùng với gợi ý về kỹ thuật và cấu trúc dữ liệu thường dùng. 
+Bạn có thể tìm thấy các bài này trên LeetCode, HackerRank, 
+hoặc các nền tảng luyện thuật toán khác.
+
+1. Dạng Cơ Bản: Tìm Chuỗi Con/Mảng Con Dài Nhất/Ngắn Nhất Thỏa Mãn Điều Kiện Đơn Giản
+Bài 1: Longest Substring Without Repeating Characters (LeetCode 3)
+Mô tả: Tìm độ dài của chuỗi con dài nhất mà không có bất kỳ ký tự lặp lại nào.
+
+Gợi ý: Sử dụng một set hoặc hash map (dictionary) để theo dõi các ký 
+tự hiện có trong cửa sổ. 
+Khi một ký tự lặp lại được tìm thấy, thu hẹp cửa sổ từ bên trái cho đến 
+khi không còn trùng lặp. Cập nhật độ dài tối đa sau mỗi lần right di chuyển.
+
+Bài 2: Minimum Size Subarray Sum (LeetCode 209)
+Mô tả: Cho một mảng số nguyên dương nums và một số nguyên dương target. 
+Trả về độ dài nhỏ nhất của một mảng con liên tục có tổng lớn hơn hoặc bằng target. 
+Nếu không có mảng con như vậy, trả về 0.
+
+Gợi ý: Sử dụng một biến current_sum. Khi current_sum đạt hoặc vượt qua target, 
+bạn đã tìm thấy một cửa sổ hợp lệ. Sau đó, cố gắng thu hẹp cửa sổ từ bên trái (left) và 
+cập nhật độ dài nhỏ nhất, đồng thời trừ đi nums[left] khỏi current_sum.
+
+2. Dạng Nâng Cao Một Chút: Kỹ Thuật HashMap và Count
+Các bài toán này thường liên quan đến tần suất ký tự hoặc số lượng các phần tử duy nhất/
+cần thiết.
+
+Bài 3: Longest Substring with At Most K Distinct Characters 
+(LeetCode 340 - Premium) / Variants
+Mô tả: Tìm độ dài của chuỗi con dài nhất chứa tối đa K ký tự phân biệt. 
+(Nếu bạn không có LeetCode Premium, tìm kiếm các bài tương tự hoặc biến thể của nó. 
+Đây là một dạng rất phổ biến).
+
+Gợi ý: Sử dụng một hash map (dictionary) để lưu trữ tần suất của từng ký tự trong cửa sổ. 
+Khi số lượng ký tự phân biệt trong map vượt quá K, 
+thu hẹp cửa sổ từ bên trái bằng cách giảm tần suất của s[left], 
+và xóa nó khỏi map nếu tần suất về 0, 
+cho đến khi số lượng ký tự phân biệt lại nhỏ hơn hoặc bằng K.
+
+Bài 4: Permutation in String (LeetCode 567)
+Mô tả: Cho hai chuỗi s1 và s2, trả về true nếu s2 chứa một trong các hoán vị của s1. 
+(Nói cách khác, s2 có một chuỗi con là hoán vị của s1).
+
+Gợi ý: Sử dụng hai hash map (hoặc mảng tần suất 26 phần tử cho chữ cái tiếng Anh): 
+ một cho tần suất của s1 và một cho tần suất của cửa sổ hiện tại trong s2. 
+ Cố gắng duy trì cửa sổ có kích thước bằng len(s1). 
+ Khi cửa sổ trượt, cập nhật tần suất và so sánh hai map. 
+ Đây là sự kết hợp giữa cửa sổ cố định và biến đổi/kiểm tra điều kiện.
+
+Bài 5: Minimum Window Substring (LeetCode 76)
+Mô tả: Cho hai chuỗi s và t, tìm chuỗi con nhỏ nhất của s mà chứa tất cả các ký tự của t 
+(bao gồm cả số lần xuất hiện của chúng).
+
+Gợi ý: Đây là một trong những bài khó nhất về Sliding Window. 
+Sử dụng hai hash map (hoặc mảng tần suất): 
+    một cho tần suất ký tự trong t (target_freq) và một cho tần suất ký tự trong cửa sổ hiện tại (window_freq). Dùng một biến matched_count để đếm số lượng ký tự từ t đã được "match" trong cửa sổ hiện tại. Mở rộng cửa sổ (right) cho đến khi matched_count bằng len(t). Sau đó, thu hẹp cửa sổ (left) để tìm độ dài nhỏ nhất, đồng thời cập nhật matched_count nếu bạn loại bỏ một ký tự cần thiết.
+
+3. Dạng Đặc Biệt: Kết Hợp Các Kỹ Thuật
+Bài 6: Subarrays with Product Less Than K (LeetCode 713)
+Mô tả: Đếm số lượng mảng con liên tục mà tích của tất cả các phần tử trong đó nhỏ hơn K.
+
+Gợi ý: Dùng current_product. Khi current_product đạt hoặc vượt K, thu hẹp cửa sổ từ trái. 
+Khi cửa sổ hợp lệ (current_product < K), 
+mọi mảng con kết thúc tại right và bắt đầu từ left đến right đều hợp lệ. 
+Số lượng mảng con mới được tạo ra là right - left + 1.
+
+Cách Luyện Tập Hiệu Quả
+Hiểu rõ lý thuyết: Nắm vững template của cửa sổ trượt biến đổi, 
+đặc biệt là vai trò của left, right, current_state (ví dụ: hashmap/set), 
+và điều kiện của vòng while bên trong.
+
+Bắt đầu từ cơ bản: Làm các bài như "Longest Substring Without Repeating Characters" và 
+"Minimum Size Subarray Sum" trước.
+
+Vẽ ví dụ nhỏ: Với các bài khó hơn, hãy tự mình vẽ ra một ví dụ nhỏ của mảng/chuỗi và 
+theo dõi cách left, right, và các biến trạng thái thay đổi từng bước. 
+Điều này giúp bạn debug logic của mình.
+
+Tập trung vào điều kiện: Xác định chính xác khi nào cửa sổ cần thu hẹp và 
+khi nào bạn nên cập nhật best_result.
+
+Phân tích độ phức tạp: Luôn tự hỏi tại sao giải pháp của bạn lại là O(N) 
+(hoặc O(N⋅AlphabetSize) nếu dùng mảng tần suất).
+
+###################################################################################
+                        CỬA SỔ KÍCH THƯỚC CỐ ĐỊNH
+                        
+Các bài tập phổ biến về thuật toán trượt (sliding window) với kích thước cố định thường 
+tập trung vào việc tìm kiếm đoạn con có một số tính chất nhất định 
+trong một dãy số hoặc chuỗi. Dưới đây là một số ví dụ: 
+Tổng lớn nhất của đoạn con có độ dài K:
+Tìm đoạn con có độ dài K có tổng các phần tử lớn nhất trong một dãy số. 
+Ví dụ, với dãy số [1, 4, 2, 10, 2, 3, 1, 0, 20] và K=3, kết quả sẽ là 10 + 2 + 3 = 15.
+Tổng lớn nhất hoặc nhỏ nhất của đoạn con có độ dài <= K:
+Tương tự như trên, nhưng tìm đoạn con có tổng lớn nhất hoặc nhỏ nhất và có độ dài 
+không vượt quá K.
+Đếm số đoạn con có tổng ≥ S (hoặc ≤ S):
+Đếm số đoạn con có tổng các phần tử lớn hơn hoặc bằng một giá trị S cho trước.
+Chuỗi con dài nhất không chứa các ký tự trùng lặp:
+Tìm chuỗi con dài nhất trong một chuỗi mà không có ký tự nào bị lặp lại.
+Chuỗi con dài nhất có K ký tự khác nhau:
+Tìm chuỗi con dài nhất trong một chuỗi mà có tối đa K ký tự khác nhau.
+Chuỗi con là hoán vị (anagram) của một chuỗi cho trước:
+Kiểm tra xem có đoạn con nào trong một chuỗi là hoán vị của một chuỗi khác không.
+Tìm giá trị lớn nhất trong mỗi cửa sổ trượt:
+Tìm giá trị lớn nhất trong mỗi cửa sổ trượt có độ dài K trong một dãy số.
+"Fruit Into Baskets":
+Tìm chuỗi con dài nhất chỉ chứa tối đa 2 loại trái cây khác nhau.
+Số 1 liên tiếp nhiều nhất sau khi thay đổi tối đa 1 số 0:
+Tìm số 1 liên tiếp dài nhất trong một dãy nhị phân sau khi thay đổi tối đa 1 số 0 thành 1.
+
+####################################################################################
+                    CÁC DẠNG BÀI TRONG THỰC TẾ
+Các bài toán thực tế sử dụng Sliding Window
+Phân tích log hệ thống hoặc dữ liệu thời gian thực
+
+Ví dụ: Tính số lượng request trong 5 phút gần nhất.
+Dùng sliding window để duy trì một cửa sổ thời gian động.
+Phát hiện bất thường (anomaly detection)
+
+Ví dụ: Nếu giá trị vượt quá ngưỡng trung bình trong 10 phút gần nhất → cảnh báo.
+Sliding window giúp tính trung bình động (moving average).
+Tính toán chỉ số tài chính
+
+Ví dụ: Tính MA (Moving Average), EMA (Exponential Moving Average)
+trong phân tích kỹ thuật chứng khoán.
+Xử lý dữ liệu cảm biến IoT
+
+Ví dụ: Tính trung bình nhiệt độ trong 1 giờ gần nhất từ cảm biến.
+Phân tích hành vi người dùng
+
+Ví dụ: Xác định người dùng có click nhiều hơn 10 lần trong 1 phút → có thể là bot.
+🎯 Các bài toán thường gặp trong phỏng vấn Data Engineer
+Maximum sum subarray of size k
+
+Tìm tổng lớn nhất của một subarray có độ dài cố định k.
+Longest substring with at most k distinct characters
+
+Tìm độ dài chuỗi con dài nhất có tối đa k ký tự khác nhau.
+Find all anagrams of a pattern in a string
+
+Dùng sliding window để kiểm tra các chuỗi con có cùng tần suất ký tự với pattern.
+Moving average from data stream
+
+Thiết kế một class có thể trả về trung bình động khi thêm dữ liệu mới.
+Minimum size subarray sum
+
+Tìm độ dài nhỏ nhất của subarray có tổng ≥ target.
+Detecting duplicates in a sliding window
+
+Kiểm tra xem có phần tử trùng lặp trong cửa sổ kích thước k không.
+Top-k frequent elements in a sliding window
+
+Tìm các phần tử xuất hiện nhiều nhất trong một khoảng thời gian gần nhất.
+📌 Gợi ý chuẩn bị phỏng vấn
+Nắm vững cách dùng deque, hashmap, heap trong sliding window.
+Hiểu rõ sự khác biệt giữa fixed-size window và variable-size window.
+Thực hành các bài toán trên LeetCode, HackerRank, hoặc DataCamp.

@@ -1,0 +1,38 @@
+những bài toán và lĩnh vực phổ biến mà tìm kiếm nhị phân hay được áp dụng:
+
+Tìm kiếm phần tử trong mảng/danh sách đã sắp xếp:
+Đây là ứng dụng cơ bản và trực tiếp nhất của tìm kiếm nhị phân. Khi bạn cần kiểm tra xem một giá trị có tồn tại trong một tập hợp dữ liệu đã được sắp xếp hay không, binary search sẽ nhanh hơn nhiều so với tìm kiếm tuyến tính.
+
+Ví dụ: Tìm kiếm một từ trong từ điển, tìm kiếm một bản ghi trong cơ sở dữ liệu có chỉ mục (index) được sắp xếp.
+Tìm kiếm vị trí chèn (Sorted Insert Position):
+Khi bạn muốn chèn một phần tử mới vào một mảng đã sắp xếp mà vẫn giữ được tính chất sắp xếp, binary search có thể giúp bạn tìm vị trí thích hợp để chèn với độ phức tạp O(logn).
+
+Tìm kiếm lần xuất hiện đầu tiên/cuối cùng của một phần tử:
+Nếu có nhiều phần tử trùng lặp trong mảng đã sắp xếp, bạn có thể sửa đổi thuật toán tìm kiếm nhị phân để tìm chỉ số của lần xuất hiện đầu tiên hoặc cuối cùng của một giá trị cụ thể.
+
+Tìm kiếm cận dưới (Lower Bound) và cận trên (Upper Bound):
+
+Lower Bound: Tìm phần tử đầu tiên lớn hơn hoặc bằng một giá trị cho trước trong mảng đã sắp xếp.
+Upper Bound: Tìm phần tử đầu tiên lớn hơn hẳn một giá trị cho trước trong mảng đã sắp xếp.
+Các hàm std::lower_bound và std::upper_bound trong C++ STL là ví dụ điển hình cho ứng dụng này.
+Tìm kiếm trên "đáp án" (Binary Search on Answer):
+Đây là một kỹ thuật mạnh mẽ trong lập trình thi đấu và giải quyết thuật toán. Khi bài toán yêu cầu tìm một giá trị lớn nhất (hoặc nhỏ nhất) thỏa mãn một điều kiện nào đó, và điều kiện này có tính chất đơn điệu (nếu x thỏa mãn thì mọi y<x cũng thỏa mãn, hoặc ngược lại), chúng ta có thể binary search trên không gian giá trị của đáp án.
+
+Ví dụ:
+Tìm căn bậc hai nguyên của một số.
+Tìm giá trị lớn nhất của X sao cho một điều kiện P(X) là đúng (ví dụ: tìm độ dài lớn nhất của một khúc gỗ có thể cắt ra từ các khúc gỗ cho trước để có đủ số lượng khúc gỗ yêu cầu).
+Tìm giá trị nhỏ nhất của X sao cho một điều kiện P(X) là đúng (ví dụ: tìm thời gian tối thiểu để hoàn thành một công việc với các tài nguyên cho trước).
+Các bài toán "Allocate Books", "Painter's Partition Problem", "Capacity To Ship Packages Within B Days" là những ví dụ kinh điển.
+Trong cấu trúc dữ liệu:
+
+Cây tìm kiếm nhị phân (Binary Search Trees - BSTs): Là một trong những ứng dụng trực tiếp và quan trọng nhất. Các thao tác tìm kiếm, chèn, xóa trong BST có độ phức tạp trung bình là O(logn) dựa trên nguyên lý chia đôi của tìm kiếm nhị phân.
+B-Trees và B+Trees: Các cấu trúc dữ liệu này được sử dụng rộng rãi trong hệ thống cơ sở dữ liệu và hệ thống tập tin. Chúng được thiết kế để tối ưu hóa việc tìm kiếm trên bộ nhớ ngoài (đĩa cứng), nơi mà chi phí truy cập tuần tự rất cao. Nguyên lý tìm kiếm trong B-Trees và B+Trees cũng dựa trên việc chia nhỏ không gian tìm kiếm tương tự binary search.
+Hệ thống cơ sở dữ liệu:
+
+Tìm kiếm chỉ mục (Index Searching): Các chỉ mục trong cơ sở dữ liệu thường được sắp xếp và sử dụng các cấu trúc như B-trees để tăng tốc độ truy vấn. Khi bạn thực hiện một truy vấn WHERE column = value, cơ sở dữ liệu sẽ sử dụng một dạng binary search trên chỉ mục để nhanh chóng định vị các hàng liên quan.
+Truy vấn theo phạm vi (Range Queries): Tìm kiếm các bản ghi nằm trong một khoảng giá trị nhất định cũng được tối ưu hóa bằng cách tìm điểm bắt đầu và kết thúc của phạm vi bằng binary search.
+Hệ thống kiểm soát phiên bản (Version Control - Git Bisect):
+git bisect là một công cụ mạnh mẽ để tìm lỗi trong lịch sử commit. Nó hoạt động bằng cách sử dụng nguyên lý binary search để chia đôi khoảng các commit, giúp nhanh chóng xác định commit nào đã gây ra lỗi.
+
+Các bài toán tối ưu hóa:
+Khi hàm mục tiêu có tính chất đơn điệu, binary search có thể được sử dụng để tìm giá trị tối ưu (ví dụ: tìm điểm cân bằng, tìm giá trị tối đa/tối thiểu của một hàm liên tục trong một khoảng)

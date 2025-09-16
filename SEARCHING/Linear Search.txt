@@ -1,0 +1,22 @@
+Thuật toán Linear Search (tìm kiếm tuyến tính) là một phương pháp tìm kiếm đơn giản nhất để xác định xem một phần tử X có xuất hiện trong mảng hay không. Ý tưởng cơ bản của thuật toán là duyệt tuần tự từng phần tử trong mảng từ đầu đến cuối, so sánh từng phần tử với giá trị cần tìm X. Nếu tìm thấy phần tử bằng X thì trả về vị trí hoặc kết luận đã tìm thấy; nếu duyệt hết mảng mà không có phần tử nào bằng X thì kết luận phần tử đó không tồn tại trong mảng.
+
+Cách hoạt động của thuật toán Linear Search
+Bắt đầu từ phần tử đầu tiên của mảng.
+
+So sánh phần tử hiện tại với giá trị X.
+
+Nếu bằng nhau, trả về vị trí (chỉ số) của phần tử đó.
+
+Nếu không, tiếp tục so sánh với phần tử tiếp theo.
+
+Nếu duyệt hết mảng mà không tìm thấy, trả về -1 hoặc kết luận không tìm thấy.
+
+Độ phức tạp thuật toán
+Trường hợp tốt nhất: phần tử cần tìm nằm ở vị trí đầu tiên, chỉ cần 1 lần so sánh, độ phức tạp O(1).
+
+Trường hợp xấu nhất: phần tử cần tìm nằm ở cuối mảng hoặc không có trong mảng, phải duyệt hết mảng, độ phức tạp O(n) với n là số phần tử trong mảng.
+
+Ưu điểm và nhược điểm
+Ưu điểm: Thuật toán đơn giản, dễ cài đặt, không yêu cầu mảng đã được sắp xếp.
+
+Nhược điểm: Hiệu quả thấp khi mảng lớn vì phải duyệt tuần tự từng phần tử.

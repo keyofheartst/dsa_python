@@ -1,0 +1,85 @@
+Các bài toán xử lý chuỗi phổ biến trong phỏng vấn Data Engineer
+Dưới đây là những dạng bài toán xử lý chuỗi thường gặp khi phỏng vấn vị trí Data Engineer,
+đặc biệt với Python:
+
+1. Đảo ngược chuỗi hoặc đảo ngược thứ tự từ
+    Yêu cầu: Đảo ngược toàn bộ chuỗi hoặc chỉ đảo ngược thứ tự các từ trong chuỗi.
+
+    Ví dụ:
+
+    Input: "Hello World"
+
+    Output: "World Hello"
+
+    Mục đích: Kiểm tra khả năng thao tác với chuỗi, sử dụng hàm split, join, slicing.
+    dùng vòng lặp và một chuỗi rỗng, mỗi lần lặp thì cộng kết quả vào chuỗi rỗng
+
+2. Tìm chuỗi con chung dài nhất (Longest Common Substring/Prefix)
+    Yêu cầu: Tìm chuỗi con chung dài nhất giữa hai chuỗi hoặc trong một danh sách các chuỗi.
+
+    Ví dụ:
+
+    Input: ["flower", "flow", "flight"] 
+    Output: "fl"
+
+    Mục đích: Đánh giá tư duy thuật toán và khả năng xử lý mảng chuỗi.
+
+3. Xử lý và làm sạch dữ liệu chuỗi
+    Yêu cầu: Loại bỏ ký tự đặc biệt, chuẩn hóa chữ hoa/thường, xóa khoảng trắng thừa,
+    tách hoặc ghép chuỗi.
+
+    Ví dụ:
+
+    Input: " Data Engineer! "
+
+    Output: "data engineer"
+
+    Mục đích: Kiểm tra kỹ năng làm sạch dữ liệu thực tế.
+
+4. Đếm số lần xuất hiện của ký tự hoặc từ
+    Yêu cầu: Đếm số lần xuất hiện của một ký tự hoặc từ trong chuỗi.
+
+    Ví dụ:
+
+    Input: "banana"
+
+    Output: { "b": 1, "a": 3, "n": 2 }
+
+    Mục đích: Kiểm tra khả năng sử dụng dictionary, collections.
+
+5. Kiểm tra chuỗi đối xứng (Palindrome)
+    Yêu cầu: Kiểm tra xem một chuỗi có phải là palindrome
+    (đọc xuôi hay ngược đều giống nhau) hay không.
+
+    Ví dụ:
+
+    Input: "madam"
+
+    Output: True
+
+    Mục đích: Đánh giá tư duy thuật toán cơ bản.
+
+    6. Loại bỏ ký tự trùng lặp hoặc ký tự ngoài cùng
+    Yêu cầu: Loại bỏ ký tự trùng lặp liên tiếp hoặc ký tự ngoài cùng
+    (ví dụ: dấu ngoặc ngoài cùng).
+
+    Ví dụ:
+
+    Input: "(()())(())"
+
+    Output: "()()()" (loại bỏ dấu ngoặc ngoài cùng).
+
+7. Tìm kiếm mẫu trong chuỗi (Pattern Matching)
+    Yêu cầu: Tìm vị trí xuất hiện của một chuỗi con trong chuỗi lớn,
+    sử dụng thuật toán như KMP, Rabin-Karp.
+
+    Mục đích: Kiểm tra hiểu biết về thuật toán tìm kiếm chuỗi nâng cao.
+
+8. Chuyển đổi định dạng chuỗi
+    Yêu cầu: Chuyển đổi giữa các định dạng (snake_case, camelCase, PascalCase),
+    tách số và chữ, chuẩn hóa dữ liệu đầu vào.
+
+    Lưu ý:
+    Các bài toán này không chỉ kiểm tra kỹ năng lập trình mà còn
+    đánh giá khả năng xử lý dữ liệu thực tế,
+    tư duy thuật toán và sự thành thạo với các thư viện Python như re, collections, pandas.

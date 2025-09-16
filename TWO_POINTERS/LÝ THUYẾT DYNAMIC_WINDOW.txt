@@ -1,0 +1,48 @@
+# Tổng quan
+def length_of_longest_substring(s: str) -> int:
+    n = len(s)
+    if n == 0:
+        return 0
+
+    left = 0 # Con trỏ bên trái của cửa sổ
+    
+    # current_state: Dùng một Set để theo dõi các ký tự duy nhất trong cửa sổ
+    char_in_window = set() 
+    
+    # best_result: Lưu trữ độ dài lớn nhất tìm được
+    max_length = 0 
+
+    for right in range(n): # Di chuyển con trỏ 'right' để mở rộng cửa sổ
+        # 1. Thêm phần tử mới (s[right]) vào cửa sổ
+        # Kiểm tra xem ký tự mới đã có trong set chưa
+        
+        # 2. Vòng lặp THU HẸP cửa sổ (Điều kiện để thu hẹp cửa sổ)
+        # Nếu ký tự s[right] đã CÓ trong set, điều đó có nghĩa là có ký tự lặp lại.
+        # Ta cần thu hẹp cửa sổ từ phía 'left' cho đến khi s[right] không còn trùng lặp.
+        while s[right] in char_in_window:
+            # Loại bỏ phần tử cũ (s[left]) khỏi cửa sổ (khỏi set)
+            char_in_window.remove(s[left])
+            # Di chuyển con trỏ 'left'
+            left += 1
+        
+        # Sau khi vòng lặp while kết thúc, đảm bảo s[right] không còn trùng lặp trong cửa sổ hiện tại.
+        # Bây giờ, thêm s[right] vào set
+        char_in_window.add(s[right])
+        
+        # 3. Cập nhật best_result
+        # Cửa sổ hiện tại (từ left đến right) đang là một chuỗi con hợp lệ không lặp lại.
+        # Tính độ dài của nó và cập nhật max_length nếu lớn hơn.
+        max_length = max(max_length, right - left + 1)
+        # bản chất của việc right - left rồi +1 là chúng ta đang đếm số lượng phần tử
+        # nằm trong khoảng này
+        # ví dụ ta có chuỗi A,B,C,D,E độ dài chuỗi dài nhất là 5 nhưng right và left là
+        # index nên giá trị của nó là 0 và 4 nên khi thực hiện trừ righg cho left
+        # sẽ bị thiếu hụt
+
+    return max_length
+
+# --- Test ---
+# print(f"Longest substring without repeating characters in 'abcabcbb': {length_of_longest_substring('abcabcbb')}") # Output: 3
+# print(f"Longest substring without repeating characters in 'bbbbb': {length_of_longest_substring('bbbbb')}")    # Output: 1
+# print(f"Longest substring without repeating characters in 'pwwkew': {length_of_longest_substring('pwwkew')}")    # Output: 3
+# print(f"Longest substring without repeating characters in 'abcdefg': {length_of_longest_substring('abcdefg')}")  # Output: 7

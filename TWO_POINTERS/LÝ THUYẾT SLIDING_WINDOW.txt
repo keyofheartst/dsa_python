@@ -1,0 +1,269 @@
+Kỹ Thuật Sliding Window (Cửa Sổ Trượt)
+1. Ý Tưởng Cốt Lõi: Tại Sao Lại Giảm Lặp Lại Tính Toán?
+Bản chất của Sliding Window là việc tái sử dụng kết quả tính toán của "cửa sổ"
+trước đó để tìm ra kết quả cho "cửa sổ" tiếp theo, thay vì tính toán lại từ đầu.
+
+Hãy hình dung bạn có một cửa sổ nhìn vào một phần của dữ liệu.
+Khi bạn trượt cửa sổ này sang một bên:
+
+Một phần tử mới đi vào cửa sổ.
+
+Một phần tử cũ đi ra khỏi cửa sổ.
+
+Thay vì tính toán lại toàn bộ mọi thứ trong cửa sổ mới
+(ví dụ: tổng, số ký tự duy nhất, tần suất), bạn chỉ cần cập nhật kết quả bằng cách:
+
+Thêm ảnh hưởng của phần tử mới vào.
+
+Loại bỏ ảnh hưởng của phần tử cũ ra.
+
+Ví dụ: Tìm tổng lớn nhất của mảng con kích thước K.
+
+Mảng [1, 2, 3, 4, 5], K=3
+
+Cửa sổ 1: [1, 2, 3] -> Tổng = 6
+
+Cửa sổ 2: [2, 3, 4] -> Thay vì tính 2+3+4=9,
+ta lấy tổng cửa sổ trước (6) trừ đi phần tử cũ (1) cộng thêm phần tử mới (4): 6 - 1 + 4 = 9.
+
+Chính nhờ cơ chế "trừ cái cũ, cộng cái mới"
+này mà Sliding Window giảm được độ phức tạp tính toán từ O(N⋅K) (hoặc O(N 
+2
+ ) với cửa sổ động, nếu duyệt từng đoạn con) xuống chỉ còn O(N),
+vì mỗi phần tử của mảng gốc chỉ được thêm vào cửa sổ một lần và loại bỏ khỏi cửa sổ một lần.
+
+2. Định Nghĩa và Khi Nào Sử Dụng
+Sliding Window là một kỹ thuật tối ưu hóa được sử dụng để tìm kiếm các đoạn con liên tục
+(subarray hoặc substring) của một dãy (array hoặc string) thỏa mãn một điều kiện nhất định.
+
+Dấu hiệu nhận biết:
+
+Input là một mảng hoặc chuỗi (dữ liệu tuyến tính).
+
+Bài toán yêu cầu tìm kiếm một đoạn con liên tục.
+
+Có một điều kiện hoặc tính chất cần kiểm tra/đo lường trên đoạn con đó
+(ví dụ: tổng, số lượng ký tự duy nhất, tần suất).
+
+Thường yêu cầu tối ưu hóa thời gian, đưa giải pháp vét cạn O(N 
+2
+ ) về O(N).
+
+3. Hai Loại Cửa Sổ Trượt Phổ Biến
+3.1. Cửa Sổ Trượt Cố Định Kích Thước (Fixed-Size Window)
+Đặc điểm: Kích thước của cửa sổ (K) luôn giữ nguyên trong suốt quá trình trượt.
+
+Mục tiêu: Tìm kiếm một đoạn con có kích thước K thỏa mãn điều kiện (ví dụ: tổng lớn nhất,
+                                                                    trung bình nhỏ nhất).
+
+Giải thuật tổng quát:
+
+Khởi tạo:
+
+Hai con trỏ: left = 0, right = K - 1.
+
+Tính toán kết quả cho cửa sổ đầu tiên (từ left đến right).
+Lưu kết quả này vào biến current_result và best_result.
+
+Vòng lặp trượt: Duyệt con trỏ right từ K đến N-1 (hoặc con trỏ left từ 1 đến N-K).
+
+Thêm phần tử mới: Cập nhật current_result bằng cách thêm ảnh hưởng của arr[right].
+
+Loại bỏ phần tử cũ: Cập nhật current_result bằng cách loại bỏ ảnh hưởng của arr[left].
+
+Di chuyển left: Tăng left lên 1.
+
+Cập nhật best_result: So sánh current_result với best_result và cập nhật nếu cần.
+
+Ví dụ: Tìm tổng lớn nhất của mảng con có kích thước K.
+
+3.2. Cửa Sổ Trượt Biến Đổi Kích Thước (Dynamic-Size Window)
+Đặc điểm: Kích thước của cửa sổ thay đổi linh hoạt để thỏa mãn (hoặc duy trì)
+một điều kiện nào đó.
+
+Mục tiêu: Tìm đoạn con dài nhất/ngắn nhất thỏa mãn điều kiện.
+
+Giải thuật tổng quát:
+
+Khởi tạo:
+
+Hai con trỏ: left = 0, right = 0.
+
+Các biến trạng thái cần thiết (ví dụ: hashmap để đếm tần suất, current_sum).
+
+Biến best_result để lưu trữ kết quả cuối cùng (ví dụ: độ dài max/min của cửa sổ).
+
+Vòng lặp mở rộng: Duyệt con trỏ right từ 0 đến N-1 (luôn mở rộng cửa sổ).
+
+Thêm phần tử arr[right]: Cập nhật các biến trạng thái khi thêm arr[right].
+
+Vòng lặp thu hẹp (nested loop/conditional): Nếu cửa sổ hiện tại vi phạm điều kiện
+(hoặc không còn tối ưu):
+
+Loại bỏ phần tử arr[left]: Cập nhật các biến trạng thái khi loại bỏ arr[left].
+
+Di chuyển left: Tăng left lên 1.
+
+Lặp lại cho đến khi cửa sổ trở lại trạng thái hợp lệ/tối ưu.
+
+Cập nhật best_result: Sau mỗi lần điều chỉnh cửa sổ (hoặc sau khi vòng lặp thu hẹp kết thúc),
+cập nhật best_result dựa trên trạng thái của cửa sổ hiện tại (ví dụ: right - left + 1).
+
+Ví dụ: Tìm chuỗi con dài nhất không có ký tự lặp lại.
+
+4. So Sánh với Hai Con Trỏ (Two Pointers)
+"Sliding Window" thực chất là một trường hợp đặc biệt hoặc một ứng dụng cụ thể của kỹ thuật
+"Two Pointers".
+
+Two Pointers (Kỹ thuật hai con trỏ): Là một khái niệm rộng hơn.
+Nó liên quan đến việc sử dụng hai con trỏ để duyệt qua một cấu trúc dữ liệu
+(thường là mảng hoặc chuỗi) từ hai phía (đầu/cuối) hoặc từ cùng một phía với tốc độ khác nhau.
+Mục đích là để tìm cặp, duyệt qua các phần tử, hoặc sửa đổi cấu trúc dữ liệu.
+
+Ví dụ:
+
+Tìm cặp có tổng bằng K trong mảng đã sắp xếp (một con trỏ từ đầu, một từ cuối).
+
+Loại bỏ phần tử trùng lặp trong mảng đã sắp xếp (hai con trỏ từ cùng một phía, slow và fast).
+
+Đảo ngược mảng/chuỗi (một con trỏ từ đầu, một từ cuối).
+
+Sliding Window: Luôn là một loại Two Pointers, trong đó hai con trỏ (left và right)
+định nghĩa ranh giới của một "cửa sổ" liên tục trên dãy.
+Các con trỏ này di chuyển để cửa sổ "trượt" qua dữ liệu,
+và logic thường tập trung vào việc quản lý nội dung bên trong cửa sổ để
+tính toán kết quả hiệu quả.
+
+Điểm khác biệt chính:
+
+Mọi Sliding Window đều là Two Pointers.
+
+Không phải mọi Two Pointers đều là Sliding Window
+(ví dụ, khi hai con trỏ không định nghĩa một cửa sổ liên tục hoặc không di chuyển theo kiểu
+ "trượt").
+
+5. Kết Luận
+Sliding Window là một kỹ thuật mạnh mẽ để giải quyết các bài toán liên quan đến
+đoạn con liên tục của mảng/chuỗi một cách hiệu quả về thời gian.
+Bằng cách tái sử dụng tính toán và chỉ điều chỉnh cửa sổ khi cần thiết,
+nó giúp tránh các phép tính lặp lại, đưa độ phức tạp về O(N).
+Nắm vững các loại cửa sổ và giải thuật tổng quát của chúng sẽ giúp bạn giải quyết
+một loạt các bài toán trung bình đến khó trong phỏng vấn thuật toán.
+
+Bạn đã hiểu rõ hơn về ý tưởng cốt lõi và sự khác biệt này chưa?
+
+
+
+
+
+
+
+giải thích rõ hơn ý độ phức tạp giảm từ O(N.K) xuống O(N)
+
+
+Bạn hỏi rất đúng trọng tâm! Việc hiểu tại sao độ phức tạp giảm từ O(N⋅K) xuống
+O(N) là điểm mấu chốt để nắm bắt được sức mạnh của Sliding Window.
+
+Hãy cùng làm rõ điều này bằng một ví dụ cụ thể.
+
+Độ Phức Tạp: Tại Sao Từ O(N⋅K) Xuống O(N)?
+Chúng ta sẽ sử dụng bài toán kinh điển:
+    Tìm tổng lớn nhất của mọi mảng con có kích thước cố định K trong một mảng N phần tử.
+
+Ví dụ: arr = [1, 2, 3, 4, 5, 6, 7], K = 3.
+
+1. Cách Tiếp Cận "Vét Cạn" (Brute Force) - Độ Phức Tạp O(N⋅K)
+Cách này sẽ duyệt qua tất cả mọi mảng con có kích thước K và tính tổng của từng mảng con đó.
+
+Vòng lặp bên ngoài: Duyệt điểm bắt đầu của mảng con.
+Nó có thể bắt đầu từ arr[0] cho đến arr[N-K].
+Có khoảng (N-K+1) điểm bắt đầu, tức là xấp xỉ N lần lặp.
+
+i từ 0 đến N-K.
+
+Vòng lặp bên trong: Với mỗi điểm bắt đầu i, bạn duyệt K phần tử để tính tổng mảng con đó.
+
+j từ i đến i+K-1.
+
+Minh họa:
+
+Mảng con [1, 2, 3] (i=0): Tính tổng 1+2+3. Mất K phép tính.
+
+Mảng con [2, 3, 4] (i=1): Tính tổng 2+3+4. Mất K phép tính.
+
+Mảng con [3, 4, 5] (i=2): Tính tổng 3+4+5. Mất K phép tính.
+...
+(N-K+1) lần như vậy.
+
+Tính toán độ phức tạp:
+
+Số lần lặp của vòng ngoài: xấp xỉ N lần.
+
+Số phép tính trong mỗi lần lặp của vòng ngoài (để tính tổng K phần tử): K phép tính.
+
+Tổng cộng: N * K phép tính.
+
+Vì vậy, độ phức tạp thời gian là O(N⋅K). Nếu K lớn (ví dụ K gần bằng N/2),
+thì nó có thể gần với O(N 
+2
+ ).
+
+2. Cách Tiếp Cận "Cửa Sổ Trượt" (Sliding Window) - Độ Phức Tạp O(N)
+Cách này tận dụng lại kết quả của cửa sổ trước.
+
+Khởi tạo: Tính tổng của cửa sổ đầu tiên (arr[0] đến arr[K-1]). Điều này mất K phép tính.
+
+Vòng lặp trượt: Duyệt con trỏ right từ K đến N-1.
+Trong mỗi bước, chúng ta chỉ thực hiện 2-3 phép tính:
+
+Cộng phần tử mới vào tổng hiện tại.
+
+Trừ phần tử cũ ra khỏi tổng hiện tại.
+
+(Tùy chọn) Cập nhật kết quả tốt nhất.
+
+Minh họa:
+
+Bước 0: Khởi tạo
+
+Cửa sổ đầu tiên: [1, 2, 3]. current_sum = 1 + 2 + 3 = 6.
+(Mất 3 phép cộng, tương đương K phép).
+
+Bước 1: Trượt cửa sổ sang phải (Thêm 4, bỏ 1)
+
+Con trỏ right đến 4. Con trỏ left ở 1.
+
+current_sum = current_sum - arr[0] + arr[3]
+
+current_sum = 6 - 1 + 4 = 9. (Mất 1 phép trừ, 1 phép cộng).
+
+Kết quả cho [2, 3, 4] là 9.
+
+Bước 2: Trượt cửa sổ sang phải (Thêm 5, bỏ 2)
+
+Con trỏ right đến 5. Con trỏ left ở 2.
+
+current_sum = current_sum - arr[1] + arr[4]
+
+current_sum = 9 - 2 + 5 = 12. (Mất 1 phép trừ, 1 phép cộng).
+
+Kết quả cho [3, 4, 5] là 12.
+
+Tiếp tục như vậy cho đến hết mảng.
+
+Tính toán độ phức tạp:
+
+Bước khởi tạo: K phép tính.
+
+Vòng lặp trượt: Con trỏ right duyệt từ K đến N-1. Điều này có nghĩa là nó thực hiện khoảng (N-K) lần lặp.
+
+Trong mỗi lần lặp, chúng ta chỉ thực hiện một số phép tính hằng số (1 phép cộng, 1 phép trừ, 1 phép so sánh). Tức là O(1) cho mỗi lần trượt.
+
+Tổng cộng: K (cho khởi tạo) + (N-K) * O(1) (cho mỗi lần trượt).
+
+Khi N rất lớn, K trở nên không đáng kể. Do đó, tổng độ phức tạp xấp xỉ N phép tính.
+
+Vì vậy, độ phức tạp thời gian là O(N).
+
+Tóm Lại
+Sự giảm độ phức tạp từ O(N⋅K) xuống O(N) là nhờ vào việc tránh được vòng lặp lồng nhau thứ hai (vòng lặp để tính lại tổng/tính chất của mỗi cửa sổ). Thay vì tính lại toàn bộ K phần tử mỗi lần, Sliding Window chỉ thực hiện các phép cập nhật hằng số (O(1)) dựa trên phần tử mới vào và phần tử cũ ra. Mỗi phần tử trong mảng gốc được "chạm" tới chỉ một số lần cố định (một lần khi con trỏ right đi qua, một lần khi con trỏ left đi qua), dẫn đến độ phức tạp tuyến tính O(N).

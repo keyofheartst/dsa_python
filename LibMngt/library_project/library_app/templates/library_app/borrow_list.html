@@ -1,0 +1,40 @@
+{% extends "library_app/base.html" %}
+{% block content %}
+<h2>Borrow Records</h2>
+{% if user.is_staff %}
+<a href="{% url 'borrow_create' %}" class="btn btn-primary mb-2">Add Borrow</a>
+{% endif %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for borrow in borrows %}
+        <tr>
+            <td>{{ borrow.book.title }}</td>
+            <td>{{ borrow.member.user.username }}</td>
+            <td>{{ borrow.borrow_date }}</td>
+            <td>{{ borrow.return_date|default:"-" }}</td>
+            <td>
+                {% if borrow.returned %}Returned
+                {% else %}Borrowed{% endif %}
+            </td>
+            <td>
+                {% if not borrow.returned and (user.is_staff or borrow.member.user == user) %}
+                <a href="{% url 'borrow_return' borrow.pk %}" class="btn btn-sm btn-success">Return</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

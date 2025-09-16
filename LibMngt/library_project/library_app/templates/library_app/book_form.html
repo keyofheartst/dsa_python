@@ -1,0 +1,9 @@
+{% extends "library_app/base.html" %}
+{% block content %}
+<h2>{% if edit %}Edit Book{% else %}Add Book{% endif %}</h2>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}
