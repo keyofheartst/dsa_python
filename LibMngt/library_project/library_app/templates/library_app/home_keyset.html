@@ -1,0 +1,30 @@
+{% extends "library_app/base.html" %}
+{% block content %}
+<h2>Library – Cursor Pagination</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th><th>Author</th><th>Category</th>
+      <th>Published</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.published_date }}</td>
+        <td>{% if book.available %}Available{% else %}Borrowed{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No more books.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if next_cursor %}
+  <a href="?cursor={{ next_cursor }}">Next ›</a>
+{% endif %}
+{% endblock %}

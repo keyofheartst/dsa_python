@@ -1,0 +1,17 @@
+1. Lý thuyết
+- Cho mảng A[] gồm N phần tử là các số nguyên trong đoạn [0,10^6] hãy đếm các giá trị
+khác nhau trong mảng
+
+2. Giải pháp
+- Sử dụng 1 mảng phụ để đánh dấu với kích thước đủ lớn để đánh dấu sự xuất hiện của
+các giá trị trong mảng.
+- Ý tưởng ở đây đó là bạn sẽ sử dụng chỉ số của mảng đánh dấu để đánh dấu giá trị
+tương ứng với chỉ số đó đã xuất hiện trong mảng.
+Ban đầu tất cả các phần tử trong mảng đánh dấu có giá trị là 0,
+khi bạn gặp một giá trị trong mảng thì sẽ chuyển phần tử trong mảng đánh dấu tại
+chỉ số đó thành 1.
+
+Ví dụ mảng đánh dấu là mark[] và khi gặp phần tử trong mảng A[] là 3 thì mark[3] = 1
+
+Sau khi đánh dấu xong các giá trị xuất hiện thì bạn chỉ cần duyệt mảng đánh dấu và
+xem phần tử nào trong mảng đánh dấu có giá trị là 1 để đếm hoặc liệt kê.

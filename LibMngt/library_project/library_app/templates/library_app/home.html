@@ -1,28 +1,43 @@
 {% extends "library_app/base.html" %}
+{% load cache %}
 {% block content %}
-<h2>Welcome to the Library!</h2>
+<h2>Library – Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</h2>
+
+{% cache 600 books_page page_obj.number %}
 <table class="table">
-    <thead>
-        <tr>
-            <th>Book</th>
-            <th>Author</th>
-            <th>Category</th>
-            <th>Published</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for book in books %}
-        <tr>
-            <td>{{ book.title }}</td>
-            <td>{{ book.author }}</td>
-            <td>{{ book.category }}</td>
-            <td>{{ book.published_date }}</td>
-            <td>{% if book.available %}Available{% else %}Borrowed{% endif %}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="5">No books found.</td></tr>
-        {% endfor %}
-    </tbody>
+  <thead>
+    <tr>
+      <th>Title</th><th>Author</th><th>Category</th>
+      <th>Published</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in page_obj %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.published_date }}</td>
+        <td>{% if book.available %}Available{% else %}Borrowed{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No books found.</td></tr>
+    {% endfor %}
+  </tbody>
 </table>
+{% endcache %}
+
+<nav aria-label="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page=1">« First</a>
+    <a href="?page={{ page_obj.previous_page_number }}">‹ Prev</a>
+  {% endif %}
+
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next ›</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}">Last »</a>
+  {% endif %}
+</nav>
 {% endblock %}

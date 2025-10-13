@@ -1,0 +1,6 @@
+Bảng Mapping Kiểu Dữ Liệu
+MySQL Type		Pandas/Parquet Type		Xử lý đặc biệt			Ví dụ
+varchar(255)	string					Giữ nguyên				"ABC123" → "ABC123"
+datetime		datetime64[ns]			Parse tự động			"8/1/2024 0:00" → 2024-08-01
+decimal(28,8)	float64					KHÔNG format dấu phẩy	"1,000,000.50" → 1000000.50
+int				Int64					Giữ nguyên				"123" → 123

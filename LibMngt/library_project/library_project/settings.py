@@ -119,6 +119,22 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': 'redis://127.0.0.1:6379/1',
+        'OPTIONS': {
+            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        }
+    }
+}
+
+PAGE_SIZE = 10
+ID_LIST_CACHE_KEY = 'books_all_ids'
+ID_LIST_TTL = 60 * 60        # cache 1 giờ
+PAGE_THRESHOLD = 5 
+
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
