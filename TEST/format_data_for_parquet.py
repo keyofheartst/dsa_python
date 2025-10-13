@@ -48,10 +48,10 @@ def csv_to_parquet():
         allow_truncated_timestamps=True
     )
 
-    print(f"✅ Đã ghi file Parquet thành công: {parquet_file}")
+    print(f"Đã ghi file Parquet thành công: {parquet_file}")
 
-    # 🧩 Kiểm tra lại schema và vài dòng dữ liệu
-    print("\n📋 Kiểm tra schema và 5 dòng đầu tiên:")
+    # Kiểm tra lại schema và vài dòng dữ liệu
+    print("\n Kiểm tra schema và 5 dòng đầu tiên:")
     parquet_table = pq.read_table(parquet_file)
     print(parquet_table.schema)
     print(parquet_table.to_pandas().head())
